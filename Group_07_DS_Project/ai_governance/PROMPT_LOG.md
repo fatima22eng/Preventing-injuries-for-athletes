@@ -1,6 +1,6 @@
 # PROMPT_LOG — High-stakes interactions with AI tools
 
-Group XX — Fatima IMGHI & Anaëlle DOQUET
+Group 07 — Fatima IMGHI & Anaëlle DOQUET
 
 Tool used: Claude (Anthropic), in a Claude project that contained the course material (lessons, labs, `Project-Guidelines-ML-2026.pdf`, `PROJECT BRIEF GOVERNANCE POLICY.pdf`), our project specification and our Week 2 notebook. The original prompts were written in French; they are copied as they were sent, with an English translation.
 
@@ -67,7 +67,7 @@ For each entry, we document the prompt, the context and constraints given to the
 
 **Constraints:** report in English (grade divided by 2 otherwise), LaTeX, every number must come from a notebook output, uncertainty and failure modes must be discussed. The report template asks for outliers and over/underfitting, so the AI first added two code sections to the part 2 notebook (§0.2 outliers, §12.3 train vs. validation scores) instead of writing these numbers without code.
 
-**AI output:** `report/latex/Report_Group_XX.tex` and the compiled PDF; drafts of these governance files.
+**AI output:** `report/latex/Report_Group_07.tex` and the compiled PDF; drafts of these governance files.
 
 **Verification:** we compared every table of the report with the notebook outputs and re-read the governance entries to make sure they describe what really happened.
 

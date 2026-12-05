@@ -1,4 +1,4 @@
-# Preventing Injuries for Athletes — Group XX
+# Preventing Injuries for Athletes — Group 07
 
 Fatima IMGHI & Anaëlle DOQUET — ESILV Machine Learning Project 2026
 
@@ -21,5 +21,5 @@ All splits and models use `random_state=42`, so the results are reproducible.
 ## Contents
 
 - `notebooks/`: code and dataset (`multimodal_sports_injury_dataset.csv`, from Kaggle)
-- `report/Report_Group_XX.pdf`: final report (LaTeX source in `report/latex/`)
+- `report/Report_Group_07.pdf`: final report (LaTeX source in `report/latex/`)
 - `ai_governance/`: `CONTRIBUTIONS.md`, `PROMPT_LOG.md`, `AI_AUDIT.md`

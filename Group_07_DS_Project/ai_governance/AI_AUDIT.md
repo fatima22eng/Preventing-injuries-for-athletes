@@ -1,6 +1,6 @@
 # AI_AUDIT — Flaws caught in AI outputs ("Catch & Correct")
 
-Group XX — Fatima IMGHI & Anaëlle DOQUET
+Group 07 — Fatima IMGHI & Anaëlle DOQUET
 
 For each flaw: what the AI produced, why it was wrong (root cause), how we caught it, how we fixed it, and how we verified the fix.
 

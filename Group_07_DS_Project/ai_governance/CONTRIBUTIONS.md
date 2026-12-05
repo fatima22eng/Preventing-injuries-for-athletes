@@ -1,6 +1,6 @@
 # CONTRIBUTIONS — Ownership matrix
 
-Group XX — Fatima IMGHI & Anaëlle DOQUET
+Group 07 — Fatima IMGHI & Anaëlle DOQUET
 
 The project guidelines ask for 4 modules with one owner each. As we are a group of 2, each of us owns 2 modules. Each owner can explain every function, hyperparameter and library call of her modules during the oral defense.
 
