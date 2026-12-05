@@ -1,6 +1,6 @@
-# Preventing Injuries for Athletes — Group 07
+# Preventing Injuries for Athletes - Group 07
 
-Fatima IMGHI & Anaëlle DOQUET — ESILV Machine Learning Project 2026
+Fatima IMGHI & Anaëlle DOQUET - ESILV Machine Learning Project 2026
 
 ## How to run
 
