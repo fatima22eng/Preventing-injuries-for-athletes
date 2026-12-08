@@ -15,5 +15,5 @@ The project guidelines ask for 4 modules with one owner each. As we are a group 
 
 | File | Entries by Fatima | Entries by Anaëlle |
 |---|---|---|
-| `PROMPT_LOG.md` | P1–P4 | P5 (to complete) |
-| `AI_AUDIT.md` | A1–A4 | A5 (to complete) |
+| `PROMPT_LOG.md` | P1–P4 | P5 |
+| `AI_AUDIT.md` | A1–A4 | A5 |

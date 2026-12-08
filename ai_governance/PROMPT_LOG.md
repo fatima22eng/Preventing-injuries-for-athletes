@@ -73,9 +73,28 @@ For each entry, we document the prompt, the context and constraints given to the
 
 ---
 
-## P5 — (to be written by Anaëlle DOQUET)
+## P5 — Preprocessing and grouped split for the baselines (Anaëlle DOQUET)
 
-*Each student must author at least one entry. Describe one interaction you had with an AI tool for a high-stakes decision of your modules (M1 data preprocessing, M2 baselines / LR / KNN): the exact prompt, the context and constraints you gave, the output, and how you verified it.*
+**Prompt:** « comment avoir un split interessant pour l'entrainement et le test des baselines pour cette base de données »
+*Translation:* "How to have an interessant split for the training and the test of the baselines for this database".
+
+**Tool used:** ChatGPT
+
+**Context given:** the dataset structure (15,420 sessions, 156 athletes with about 100 sessions each, 29 columns, target `injury_occurred` with 3 imbalanced classes: 64/21/15%).
+
+**Constraints the answer had to respect:**
+- split the data by athlete (`athlete_id` as groups), so that no athlete is in both training and test sets;
+- remove identifiers (`athlete_id`, `session_id`) from the features;
+- handle missing values inside the pipeline, fitted on training data only;
+- evaluate with Macro F1 and Balanced Accuracy, not accuracy alone.
+
+**AI output:** recommandations:
+- 80% training/20% testing;
+- split by `athlete_id` using `GroupShuffleSplit` and keep all sessions from the same athlete in one set;
+- remove `athlete_id` and `session_id` from the features.
+
+**Decision and verification:** we used `GroupShuffleSplit` (80/20, random_state=42) and checked the result: 12,249 training sessions (124 athletes) and 3,171 test sessions (32 athletes), with 0 overlapping athletes. The class proportions stay close (63.8/21.2/15.0% in training vs. 64.8/20.3/14.9% in test). The Dummy baseline gives a CV Macro F1 of 0.2596, as expected for a model that always predicts Class 0.
+
 
 ---
 

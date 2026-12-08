@@ -50,6 +50,14 @@ For each flaw: what the AI produced, why it was wrong (root cause), how we caugh
 
 ---
 
-## A5 — (to be written by Anaëlle DOQUET)
+## A5 — Dropping rows and keeping `session_id` as a feature (Anaëlle DOQUET)
 
-*Each student must author at least one entry. Describe a concrete flaw you caught in an AI output for your modules (M1 data preprocessing, M2 baselines / LR / KNN). For example, if the early draft (`Untitled_anaelle.ipynb`) came from AI suggestions: `dropna()` before modeling removed 17.45% of the rows, and `session_id` (a session counter) was used as a feature. Explain the root cause, the fix in Week 2 (median imputation inside the pipeline, removal of identifiers) and how you verified it. Only describe what really happened.*
+- **Where:** early draft notebook (`Untitled_anaelle.ipynb`), sections 2 and 3.
+- **AI output:** it suggested to do `df = df.dropna()` before modeling, and a feature matrix that only removed `injury_occurred` and `athlete_id`
+- **Problem:**
+  1. `dropna()` removed 2,691 rows (17.45% of the data: 15,420 → 12,729 sessions). It throws away a lot of information, and the six features with missing values (2.3% to 4.1% each) did not justify deleting whole sessions.
+  2. `session_id` stayed in the features. It is only a session counter (1 to 101), not a measurement of the athlete, so the model could learn a meaningless pattern from the order of the sessions.
+- **How we caught it:** by comparing the row count before and after cleaning, and by reviewing the list of features used by the model, we saw it removed a lot of rows and didn't delete the feature `session_id`.
+- **Fix (Week 2 notebook):** median imputation with `SimpleImputer` inside the ColumnTransformer / Pipeline, so the medians are computed on the training part of each fold only; `athlete_id` and `session_id` removed from `X`, with `athlete_id` kept separately as the grouping variable.
+- **Verification:** the Week 2 notebook keeps all 15,420 sessions, the preprocessing is refitted in every fold through `cross_validate(..., groups=groups_train)`, and the saved `train_set.csv` / `test_set.csv` no longer contain `session_id`.
+
